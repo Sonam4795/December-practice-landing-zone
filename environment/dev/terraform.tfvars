@@ -190,13 +190,13 @@ nsg = {
 
 #   }
 # }
-# keyvault = {
-#   keyvault1 = {
-#     name                = "sonamkv1"
-#     location            = "centralindia"
-#     resource_group_name = "pinki"
-#   }
-# }
+keyvault = {
+  keyvault1 = {
+    name                = "sonamkv1"
+    location            = "centralindia"
+    resource_group_name = "pinki"
+  }
+}
 
 
 
