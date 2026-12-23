@@ -16,12 +16,16 @@ jobs:
         with:
           fetch-depth: 0
 
+      
       - name: Sync Code to Azure DevOps
         env:
           ADO_REPO_URL: ${{ secrets.ADO_REPO_URL }}
           ADO_PAT: ${{ secrets.ADO_PAT }}
         run: |
+          git config user.name "GitHub Sync"
+          git config user.email "github-sync@example.com"
+
           AUTH=$(printf ":%s" "$ADO_PAT" | base64 -w 0)
 
           git -c http.extraheader="AUTHORIZATION: Basic $AUTH" \
-            push "$ADO_REPO_URL" HEAD:main
+            push "$ADO_REPO_URL" HEAD:refs/heads/main
