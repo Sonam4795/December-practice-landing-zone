@@ -25,6 +25,24 @@ jobs:
           git config user.name "GitHub Sync"
           git config user.email "github-sync@example.com"
 
+          ADO_REPO_URL="${ADO_REPO_URL//$'\r'/}"
+          ADO_REPO_URL="${ADO_REPO_URL//$'\n'/}"
+          ADO_REPO_URL="${ADO_REPO_URL#"${ADO_REPO_URL%%[![:space:]]*}"}"
+          ADO_REPO_URL="${ADO_REPO_URL%"${ADO_REPO_URL##*[![:space:]]}"}"
+          ADO_PAT="${ADO_PAT//$'\r'/}"
+          ADO_PAT="${ADO_PAT//$'\n'/}"
+          ADO_PAT="${ADO_PAT#"${ADO_PAT%%[![:space:]]*}"}"
+          ADO_PAT="${ADO_PAT%"${ADO_PAT##*[![:space:]]}"}"
+
+          if [[ -z "$ADO_REPO_URL" || ! "$ADO_REPO_URL" =~ ^https:// ]]; then
+            echo "::error::ADO_REPO_URL must be a non-empty HTTPS Azure Repos URL without embedded line breaks"
+            exit 1
+          fi
+          if [[ -z "$ADO_PAT" ]]; then
+            echo "::error::ADO_PAT is empty"
+            exit 1
+          fi
+
           AUTH=$(printf ":%s" "$ADO_PAT" | base64 -w 0)
 
           git -c http.extraheader="AUTHORIZATION: Basic $AUTH" \
